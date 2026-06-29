@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SemWork: Semantic-Enhanced Performance Modeling for LLM Serving</title>
+    <meta
+      name="description"
+      content="Project page for SemWork, a semantic-enhanced residual performance modeling method for LLM serving systems."
+    />
+    <link rel="stylesheet" href="static/css/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <p class="venue">Reproducibility Artifact and Project Page</p>
+        <h1>SemWork: Semantic-Enhanced Performance Modeling for LLM Serving System</h1>
+        <p class="subtitle">
+          SemWork uses prompt semantics to correct the residual error of QPS-based
+          LLM serving performance models, improving latency prediction across
+          model families, load levels, and GPU configurations.
+        </p>
+        <p class="authors">Anonymous ICSE submission artifact</p>
+        <div class="buttons">
+          <a class="button primary" href="static/semwork-paper.pdf">Paper PDF</a>
+          <a class="button" href="https://github.com/SemWork/semwork-icse-reproducibility">Code</a>
+          <a class="button" href="#reproduce">Reproduce</a>
+          <a class="button" href="#citation">Citation</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="abstract">
+        <div class="container">
+          <h2>Abstract</h2>
+          <p class="lead">
+            Accurately modeling LLM serving performance is a prerequisite for
+            improving GPU utilization while reducing SLO violations. Existing
+            performance models mainly characterize workloads by QPS. However,
+            QPS only describes request intensity. Requests arriving at the same
+            rate may contain different prompt semantics, induce different
+            generation lengths, and therefore lead to different decode costs and
+            tail latency.
+          </p>
+          <p>
+            SemWork learns an output-length-supervised semantic representation to
+            capture generation-related prompt signals and uses it to correct the
+            residual error of a QPS-based performance model. The resulting model
+            keeps the system-side serving trend from QPS while using prompt
+            semantics to explain content-induced performance variation.
+          </p>
+        </div>
+      </section>
+
+      <section id="motivation">
+        <div class="container">
+          <h2>Why Semantics Matter</h2>
+          <div class="grid">
+            <div class="card">
+              <span class="tag">Observation 1</span>
+              <strong>QPS is not enough</strong>
+              QPS captures request intensity, but it cannot distinguish prompts
+              that induce different generation behavior under similar arrival
+              rates.
+            </div>
+            <div class="card">
+              <span class="tag">Observation 2</span>
+              <strong>Generation tendency is semantic</strong>
+              Prompt content affects output length, decode work, and tail
+              behavior. These effects appear as structured residuals left by
+              QPS-based models.
+            </div>
+            <div class="card">
+              <span class="tag">Design</span>
+              <strong>Residual view</strong>
+              SemWork keeps the QPS-based profile as the base prediction and
+              learns a prompt-derived residual correction.
+            </div>
+          </div>
+
+          <div class="twocol">
+            <div class="figure">
+              <img src="static/images/qps_semantic_gap.png" alt="QPS-semantic gap" />
+              <div class="caption">
+                QPS-based performance modeling captures the coarse trend, but
+                residual errors remain structured by semantic generation patterns.
+              </div>
+            </div>
+            <div class="figure">
+              <img src="static/images/residual_predictability.png" alt="Residual predictability" />
+              <div class="caption">
+                Prompt-derived semantic signals improve the predictability of
+                residual latency variation beyond QPS-only modeling.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="method">
+        <div class="container">
+          <h2>Method Overview</h2>
+          <p>
+            SemWork consists of four stages. First, a QPS-based model estimates
+            the base serving profile. Second, an output-length-supervised encoder
+            converts user prompts into performance-relevant semantic
+            representations. Third, a residual model predicts prompt-derived
+            correction terms. Finally, SemWork combines the base profile and the
+            semantic residual for each candidate GPU configuration.
+          </p>
+          <div class="figure">
+            <img src="static/images/overview.png" alt="SemWork overview" />
+            <div class="caption">
+              SemWork models LLM serving performance by combining a QPS-based
+              performance profile with semantic residual correction.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="results">
+        <div class="container">
+          <h2>Evaluation Highlights</h2>
+          <div class="result-grid">
+            <div class="metric">
+              <div class="num">3</div>
+              <div class="label">LLM families in the main benchmark</div>
+            </div>
+            <div class="metric">
+              <div class="num">4</div>
+              <div class="label">GPU configurations evaluated</div>
+            </div>
+            <div class="metric">
+              <div class="num">3</div>
+              <div class="label">Independent random seeds</div>
+            </div>
+          </div>
+
+          <h3>Baseline Comparison</h3>
+          <div class="grid">
+            <div class="figure">
+              <img src="static/images/baseline_overall.png" alt="Baseline overall comparison" />
+              <div class="caption">Overall comparison across latency targets.</div>
+            </div>
+            <div class="figure">
+              <img src="static/images/baseline_per_llm.png" alt="Baseline per-LLM comparison" />
+              <div class="caption">Per-LLM comparison on P50-P95 average error.</div>
+            </div>
+            <div class="figure">
+              <img src="static/images/baseline_per_load.png" alt="Baseline per-load comparison" />
+              <div class="caption">Per-load comparison under 1x and 1.5x load.</div>
+            </div>
+          </div>
+
+          <h3>Ablation Study</h3>
+          <div class="grid">
+            <div class="figure">
+              <img src="static/images/ablation_overall.png" alt="Ablation overall comparison" />
+              <div class="caption">Overall contribution of SemWork components.</div>
+            </div>
+            <div class="figure">
+              <img src="static/images/ablation_per_llm.png" alt="Ablation per-LLM comparison" />
+              <div class="caption">Ablation results by LLM family.</div>
+            </div>
+            <div class="figure">
+              <img src="static/images/ablation_per_load.png" alt="Ablation per-load comparison" />
+              <div class="caption">Ablation results by load level.</div>
+            </div>
+          </div>
+
+          <h3>Sensitivity</h3>
+          <div class="figure">
+            <img src="static/images/sensitivity.png" alt="SemWork sensitivity analysis" />
+            <div class="caption">
+              SemWork remains robust across residual strength, semantic
+              dimension, and residual formulation choices.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reproduce">
+        <div class="container">
+          <h2>Reproducibility</h2>
+          <p>
+            The repository contains compact bucket-level benchmark data,
+            execution scripts, paper source, and a smoke test for reviewers.
+          </p>
+          <pre><code>git clone https://github.com/SemWork/semwork-icse-reproducibility.git
+cd semwork-icse-reproducibility
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+bash run_smoke.sh</code></pre>
+          <p>
+            For the full three-seed evaluation, run:
+          </p>
+          <pre><code>bash run_full.sh</code></pre>
+        </div>
+      </section>
+
+      <section id="citation">
+        <div class="container">
+          <h2>Citation</h2>
+          <p>
+            A formal citation will be added after publication. For artifact
+            review, please cite the repository as:
+          </p>
+          <pre><code>@misc{semwork2026artifact,
+  title        = {SemWork: Semantic-Enhanced Performance Modeling for LLM Serving System},
+  author       = {Anonymous Authors},
+  year         = {2026},
+  howpublished = {\url{https://github.com/SemWork/semwork-icse-reproducibility}}
+}</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        Built as a lightweight static project page for the SemWork reproducibility artifact.
+      </div>
+    </footer>
+  </body>
+</html>

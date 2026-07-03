@@ -2,22 +2,194 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-        content="SemWork: Semantic-Enhanced Performance Modeling for LLM Serving System.">
+  <meta name="description" content="SemWork: Semantic-Enhanced Performance Modeling for LLM Serving System.">
   <meta name="keywords" content="LLM serving, performance modeling, semantic workload, latency prediction">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SemWork: Semantic-Enhanced Performance Modeling for LLM Serving System</title>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="./static/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="icon" href="./static/images/favicon.svg">
   <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --accent-color: #667eea;
+      --text-dark: #2d3748;
+      --text-light: #718096;
+      --bg-light: #f7fafc;
+      --border-radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    }
+    * { font-family: 'Inter', sans-serif; }
+    body { color: var(--text-dark); line-height: 1.7; background: #fff; }
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(255,255,255,0.86)), url("./static/images/overview.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      padding: 8.5rem 1.5rem 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="rgba(255,255,255,0.12)"/></svg>');
+      opacity: 0.3;
+    }
+    .hero-body { position: relative; z-index: 1; }
+    .publication-title {
+      color: #111827;
+      font-weight: 700;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.10);
+      background: rgba(255,255,255,0.66);
+      backdrop-filter: blur(5px);
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .publication-authors {
+      color: rgba(0,0,0,0.92);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      background: rgba(255,255,255,0.66);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      display: inline-block;
+    }
+    .publication-links { margin-top: 1.4rem; }
+    .link-block { margin: 0 0.5rem; }
+    .button.is-rounded {
+      border-radius: 50px;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-md);
+    }
+    .button.is-rounded:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .section { padding: 4rem 1.5rem; }
+    .section:nth-child(even) { background: var(--bg-light); }
+    .content-box {
+      background: #fff;
+      border-radius: var(--border-radius);
+      padding: 2.35rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+    }
+    .content-box:hover { box-shadow: var(--shadow-md); }
+    .title.is-3 {
+      color: var(--text-dark);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    .title.is-3::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--primary-gradient);
+      border-radius: 2px;
+    }
+    .title.is-4 { color: var(--accent-color); font-weight: 600; margin: 1.4rem 0 1rem; }
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(102,126,234,0.3), transparent);
+      margin: 2rem 0;
+    }
+    figure { margin: 2rem 0; }
+    figure img, .paper-figure {
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.3s ease;
+      background: #fff;
+    }
+    figure img:hover, .paper-figure:hover { transform: scale(1.015); }
+    figcaption, .figure-caption {
+      margin-top: 1rem;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      text-align: left;
+      padding: 0 1rem;
+    }
+    .tabs { margin-bottom: 2rem; }
+    .tabs ul { border-bottom: 2px solid #e2e8f0; }
+    .tabs li.is-active a { border-bottom-color: var(--accent-color); color: var(--accent-color); }
+    .tabs a {
+      border-bottom: 2px solid transparent;
+      color: var(--text-light);
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .tabs a:hover { border-bottom-color: var(--accent-color); color: var(--accent-color); }
+    .tab-content { display: none; }
+    .tab-content.is-active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .highlight-box {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-left: 4px solid #f59e0b;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+    .info-box {
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      border-left: 4px solid #3b82f6;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+    .success-box {
+      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+      border-left: 4px solid #10b981;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+    .teaser-img { width: 100%; max-width: 1040px; display: block; margin: 0 auto; }
+    .motivation-stack img { display: block; margin: 1.25rem auto; width: 100%; }
+    .motivation-wide { max-width: 920px; }
+    .residual-correlation { max-width: 590px; }
+    .table-figure { width: 100%; }
+    .result-triplet img { width: 100%; }
+    .metric-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      padding: 1.4rem;
+      height: 100%;
+      border-top: 4px solid #667eea;
+    }
+    .metric-card strong { color: #111827; }
+    footer.footer { background: #f8fafc; padding: 2.5rem 1.5rem; }
+    @media screen and (max-width: 768px) {
+      .publication-title { font-size: 1.75rem; }
+      .content-box { padding: 1.5rem; }
+      .hero { padding: 5rem 1rem; background-attachment: scroll; }
+    }
+  </style>
 </head>
+
 <body>
 
 <section class="hero">
@@ -28,69 +200,147 @@
           <h1 class="title is-1 publication-title">
             SemWork: Semantic-Enhanced Performance Modeling for LLM Serving System
           </h1>
-          <div class="is-size-5 publication-authors">
+          <div class="publication-authors">
             <span class="author-block">Anonymous submission</span>
           </div>
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <span class="link-block">
-                <a href="https://anonymous.4open.science/r/semwork-0088"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                </a>
-              </span>
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="https://anonymous.4open.science/r/semwork-0088" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>Code</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column">
+        <h2 class="title is-3">Overview</h2>
+        <hr>
+        <div class="content-box">
+          <figure>
+            <img class="teaser-img" src="./static/images/overview.png" alt="SemWork method overview">
+            <figcaption>
+              <strong>SemWork pipeline.</strong> A QPS-based performance profile captures the coarse serving-pressure trend, while an output-length-supervised semantic representation explains prompt-induced residual latency variation.
+            </figcaption>
+          </figure>
+          <div class="success-box">
+            <p><strong>Main idea:</strong> QPS describes workload intensity. Prompt semantics captures content-induced workload pattern. SemWork combines them by correcting the residual error of a QPS-based performance model.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: linear-gradient(135deg, #fef9c3 0%, #fef3c7 100%); border-bottom: 3px solid #f59e0b;">
+  <div class="container is-max-desktop tabs-wrapper">
+    <div class="columns is-centered">
+      <div class="column">
+        <h2 class="title is-3">Supplementary Material</h2>
+        <hr>
+        <div class="highlight-box">
+          <p><strong>Note:</strong> This page summarizes the empirical motivation, method, and experimental evidence for the anonymous SemWork submission. The code artifact is available through the button above.</p>
+        </div>
+        <div class="tabs is-centered is-boxed">
+          <ul>
+            <li class="is-active" data-tab="tab-motivation"><a>Motivation</a></li>
+            <li data-tab="tab-method"><a>Method</a></li>
+            <li data-tab="tab-results"><a>Results</a></li>
+          </ul>
+        </div>
+
+        <div class="tab-content is-active" id="tab-motivation">
+          <div class="content-box">
+            <h3 class="title is-4">Why QPS Is Not Enough</h3>
+            <div class="content has-text-justified">
+              <p>
+                Existing LLM serving performance models mainly characterize workloads by QPS. However, two windows with similar QPS can contain very different prompt contents and generation tendencies. This creates residual performance variation that cannot be fully explained by request intensity alone.
+              </p>
+              <div class="info-box">
+                <p><strong>Diagnostic chain:</strong> prompt content &rarr; output-length proxy &rarr; semantic workload pattern &rarr; performance residual.</p>
+              </div>
+              <div class="motivation-stack">
+                <img class="paper-figure motivation-wide" src="./static/images/qps_semantic_gap.png" alt="QPS semantic gap">
+                <img class="paper-figure residual-correlation" src="./static/images/residual_predictability.png" alt="Predicting QPS residual">
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <h2 class="subtitle has-text-centered">
-        <span class="dnerf">SemWork</span> models LLM serving performance by
-        combining a QPS-based latency profile with semantic residual correction
-        learned from user prompts.
-      </h2>
-      <img src="static/images/overview.png" alt="SemWork overview.">
+        <div class="tab-content" id="tab-method">
+          <div class="content-box">
+            <h3 class="title is-4">Two Design Ideas</h3>
+            <div class="content has-text-justified">
+              <p>SemWork addresses two challenges in semantic-enhanced LLM serving performance modeling.</p>
+              <div class="columns">
+                <div class="column">
+                  <div class="metric-card">
+                    <strong>Challenge 1</strong>
+                    <p>Prompt semantics must be converted into performance-relevant workload features instead of generic semantic similarity.</p>
+                    <strong>Idea 1</strong>
+                    <p>Learn an output-length-supervised semantic workload representation from prompts.</p>
+                  </div>
+                </div>
+                <div class="column">
+                  <div class="metric-card">
+                    <strong>Challenge 2</strong>
+                    <p>Semantic features should explain residual variation without overriding the QPS-based serving profile.</p>
+                    <strong>Idea 2</strong>
+                    <p>Use semantic residual correction over a QPS-based performance model.</p>
+                  </div>
+                </div>
+              </div>
+              <ol>
+                <li><strong>QPS-based model:</strong> estimate the base performance profile.</li>
+                <li><strong>Semantic representation:</strong> encode prompts into generation-related workload features.</li>
+                <li><strong>Residual correction:</strong> predict prompt-derived residual error.</li>
+                <li><strong>Final prediction:</strong> combine profile prediction and semantic residual.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-results">
+          <div class="content-box">
+            <h3 class="title is-4">Main Findings</h3>
+            <div class="content has-text-justified">
+              <ul>
+                <li>SemWork reduces primary latency modeling error over the strongest baseline in the benchmark.</li>
+                <li>Output-length-supervised semantic representation and residual correction are both important in ablation studies.</li>
+                <li>The predictor remains lightweight at bucket granularity and is suitable for comparing candidate GPU configurations.</li>
+              </ul>
+              <img class="paper-figure table-figure" src="./static/images/main_table.png" alt="Main LLM-load comparison table">
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Summary</h2>
-        <div class="content has-text-justified">
-          <p>
-            <b>The issue: QPS alone does not fully characterize LLM serving workload.</b>
-            Existing performance models mainly use QPS to describe request
-            intensity. However, requests arriving at the same rate may contain
-            different prompt semantics, induce different generation lengths, and
-            therefore produce different decode costs and tail latency.
-          </p>
-          <p>
-            <b>What is SemWork?</b>
-            SemWork is a semantic-enhanced residual performance modeling method.
-            It first builds a QPS-based performance profile, then learns an
-            output-length-supervised semantic representation from prompts, and
-            finally uses this representation to correct the residual error of the
-            profile model.
-          </p>
-          <p>
-            <b>Why residual modeling?</b>
-            QPS captures the coarse system-side serving trend, while prompt
-            semantics explains content-induced variation around that trend. This
-            residual view lets SemWork use semantics without replacing the
-            system-side profile.
-          </p>
+    <div class="columns is-centered">
+      <div class="column">
+        <h2 class="title is-3">Abstract</h2>
+        <hr>
+        <div class="content-box">
+          <div class="content has-text-justified">
+            <p>
+              Accurately modeling LLM serving performance is a prerequisite for improving GPU utilization while reducing SLO violations. Existing performance models mainly characterize workloads by QPS, but QPS only describes request intensity. Requests arriving at the same rate may contain different prompt semantics, induce different generation lengths, and lead to different decode costs and tail latency.
+            </p>
+            <p>
+              SemWork is a semantic-enhanced performance modeling method for LLM serving. It learns an output-length-supervised semantic workload representation to capture generation-related prompt signals, and uses it to correct the residual error of a QPS-based performance model. Experiments across LLM families, load levels, and GPU configurations demonstrate the effectiveness of semantic-enhanced residual performance modeling.
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -100,206 +350,50 @@
 <section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-3">Key Contributions</h2>
-        <div class="content has-text-justified">
-          <ul>
-            <li>
-              We formulate semantic-enhanced LLM serving performance modeling as
-              a residual correction problem over a QPS-based serving profile.
-            </li>
-            <li>
-              We learn a performance-relevant semantic workload representation
-              from prompts using output-length supervision, which connects user
-              content to generation workload and decode cost.
-            </li>
-            <li>
-              We evaluate SemWork across multiple LLM families, load levels, and
-              GPU configurations, with baseline comparison, ablation study,
-              sensitivity analysis, and overhead measurement.
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-3">Insight</h2>
-        <div class="content has-text-justified">
-          <p>
-            Two serving buckets can have similar QPS but very different prompt
-            contents. One bucket may contain short factual queries, while another
-            may contain open-ended reasoning or generation prompts. Even when the
-            arrival intensity is similar, the second bucket can induce longer
-            completions, heavier decode work, and higher tail latency. SemWork
-            uses this insight to treat prompt semantics as an additional workload
-            signal that explains the residual performance variation left by QPS.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-3">Empirical Motivation</h2>
-        <div class="content has-text-justified">
-          <p>
-            We first examine whether the error left by a QPS-based model is
-            random noise or structured by prompt-induced generation behavior.
-            The figures below show that QPS-based modeling captures the coarse
-            trend, but its residual error remains predictable from semantic
-            workload signals.
-          </p>
-        </div>
-        <div class="motivation-panel">
-          <img class="paper-figure motivation-wide" src="static/images/qps_semantic_gap.png" alt="QPS semantic gap.">
-          <img class="paper-figure motivation-bar residual-correlation" src="static/images/residual_predictability.png" alt="Residual predictability.">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-3">Method</h2>
-        <div class="content has-text-justified">
-          <p>
-            SemWork is designed around two challenges in semantic-enhanced LLM
-            serving performance modeling.
-          </p>
-          <ul>
-            <li>
-              <b>Challenge 1: extracting performance-relevant prompt signals.</b>
-              General semantic features may capture topical similarity, but LLM
-              serving needs prompt signals that reflect generation tendency,
-              decode cost, and tail-prone behavior.
-            </li>
-            <li>
-              <b>Challenge 2: using semantics without overriding the serving profile.</b>
-              QPS still explains the dominant serving trend, while semantics
-              mainly explains content-induced variation around that trend.
-            </li>
-          </ul>
-          <p>
-            To address these challenges, SemWork uses two corresponding ideas.
-          </p>
-          <ul>
-            <li>
-              <b>Idea 1: output-length-supervised semantic workload representation.</b>
-              The prompt representation is trained to focus on completion length
-              and decode workload rather than generic text similarity.
-            </li>
-            <li>
-              <b>Idea 2: profile-guided semantic residual correction.</b>
-              The QPS-based profile provides the base prediction, and the
-              semantic model predicts the residual error left by that profile.
-            </li>
-          </ul>
-          <p>
-            The workflow follows four steps.
-          </p>
-          <ol>
-            <li>
-              <b>QPS-based model:</b> estimate a base performance profile from
-              QPS and GPU configuration.
-            </li>
-            <li>
-              <b>Semantic representation:</b> encode user prompts into
-              performance-relevant semantic features.
-            </li>
-            <li>
-              <b>Residual correction:</b> predict the prompt-derived residual
-              correction.
-            </li>
-            <li>
-              <b>Final prediction:</b> combine the base profile and semantic
-              residual to predict latency under candidate GPU configurations.
-            </li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
+      <div class="column">
         <h2 class="title is-3">Results and Analysis</h2>
-        <div class="content has-text-justified">
+        <hr>
+        <div class="content-box">
+          <h3 class="title is-4">LLM-Load-Level Comparison</h3>
+          <p class="has-text-justified">
+            The table reports P50-P95 average MAPE by LLM family and load level. SemWork is compared with LLM serving baselines and ablation variants.
+          </p>
+          <figure>
+            <img class="table-figure" src="./static/images/main_table.png" alt="Main comparison table">
+          </figure>
+        </div>
+
+        <div class="content-box">
           <h3 class="title is-4">Baseline Comparison</h3>
-          <p>
-            SemWork is evaluated on workloads covering three LLM families, two
-            load levels, and four GPU configurations. The comparison is reported
-            overall, by LLM family, and by load level.
-          </p>
-        </div>
-        <img class="paper-figure table-figure" src="static/images/main_table.png" alt="Main LLM-load comparison table.">
-        <p class="figure-caption">
-          LLM-load-level comparison of baselines and ablation variants. Values
-          are P50-P95 average MAPE, and lower is better.
-        </p>
-        <div class="columns is-vcentered result-triplet">
-          <div class="column">
-            <img class="paper-figure" src="static/images/baseline_overall.png" alt="Baseline overall.">
-          </div>
-          <div class="column">
-            <img class="paper-figure" src="static/images/baseline_per_llm.png" alt="Baseline per LLM.">
-          </div>
-          <div class="column">
-            <img class="paper-figure" src="static/images/baseline_per_load.png" alt="Baseline per load.">
+          <div class="columns is-vcentered result-triplet">
+            <div class="column"><img class="paper-figure" src="./static/images/baseline_overall.png" alt="Baseline overall"></div>
+            <div class="column"><img class="paper-figure" src="./static/images/baseline_per_llm.png" alt="Baseline per LLM"></div>
+            <div class="column"><img class="paper-figure" src="./static/images/baseline_per_load.png" alt="Baseline per load"></div>
           </div>
         </div>
 
-        <div class="content has-text-justified">
+        <div class="content-box">
           <h3 class="title is-4">Ablation Study</h3>
-          <p>
-            The ablation results evaluate the contribution of semantic
-            representation learning, output-length supervision, and residual
-            correction.
-          </p>
-        </div>
-        <div class="columns is-vcentered result-triplet">
-          <div class="column">
-            <img class="paper-figure" src="static/images/ablation_overall.png" alt="Ablation overall.">
-          </div>
-          <div class="column">
-            <img class="paper-figure" src="static/images/ablation_per_llm.png" alt="Ablation per LLM.">
-          </div>
-          <div class="column">
-            <img class="paper-figure" src="static/images/ablation_per_load.png" alt="Ablation per load.">
+          <div class="columns is-vcentered result-triplet">
+            <div class="column"><img class="paper-figure" src="./static/images/ablation_overall.png" alt="Ablation overall"></div>
+            <div class="column"><img class="paper-figure" src="./static/images/ablation_per_llm.png" alt="Ablation per LLM"></div>
+            <div class="column"><img class="paper-figure" src="./static/images/ablation_per_load.png" alt="Ablation per load"></div>
           </div>
         </div>
 
-        <div class="content has-text-justified">
-          <h3 class="title is-4">Sensitivity Analysis</h3>
-          <p>
-            SemWork remains stable across residual strength, semantic dimension,
-            and residual formulation choices.
-          </p>
-          <img class="paper-figure" src="static/images/sensitivity.png" alt="Sensitivity analysis.">
-        </div>
-
-        <div class="content has-text-justified">
-          <h3 class="title is-4">Prediction Overhead</h3>
-          <p>
-            SemWork adds a small semantic prediction cost while remaining
-            lightweight for bucket-level configuration comparison.
-          </p>
-          <img class="paper-figure overhead-table" src="static/images/overhead_table.png" alt="Prediction overhead table.">
+        <div class="content-box">
+          <h3 class="title is-4">Sensitivity and Efficiency</h3>
+          <div class="columns is-vcentered">
+            <div class="column is-two-thirds">
+              <img class="paper-figure" src="./static/images/sensitivity.png" alt="Sensitivity analysis" style="width:100%;">
+            </div>
+            <div class="column">
+              <img class="paper-figure" src="./static/images/overhead_table.png" alt="Prediction overhead" style="width:100%;">
+            </div>
+          </div>
+          <div class="success-box">
+            <p><strong>Takeaway:</strong> SemWork is robust to core semantic residual parameters and adds small prediction overhead at five-second bucket granularity.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -309,20 +403,18 @@
 <section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered">
-      <div class="column is-full-width">
+      <div class="column">
         <h2 class="title is-3">Reproducibility</h2>
-        <div class="content has-text-justified">
-          <p>
-            The anonymous repository contains compact bucket-level benchmark
-            data, execution scripts, paper source, and a smoke test for
-            reviewers.
-          </p>
-          <pre><code>git clone https://anonymous.4open.science/r/semwork-0088
-cd semwork-0088
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-bash run_smoke.sh</code></pre>
+        <hr>
+        <div class="content-box">
+          <div class="content has-text-justified">
+            <p>
+              The anonymous artifact contains scripts for reproducing SemWork experiments, including dataset preparation, baseline comparison, ablation study, sensitivity analysis, and figure/table generation.
+            </p>
+            <p>
+              <a href="https://anonymous.4open.science/r/semwork-0088">Access the anonymous code artifact</a>.
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -330,14 +422,31 @@ bash run_smoke.sh</code></pre>
 </section>
 
 <footer class="footer">
-  <div class="container">
-    <div class="content has-text-centered">
-      <p>
-        Website template adapted from the SelfRAG project page.
-      </p>
-    </div>
+  <div class="content has-text-centered">
+    <p>
+      This project website follows the visual style of the Bifrost4Log project page and presents supplementary material for anonymous review.
+    </p>
   </div>
 </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tabs-wrapper').forEach(wrapper => {
+    const tabs = wrapper.querySelectorAll('.tabs li');
+    const contents = wrapper.querySelectorAll('.tab-content');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        tabs.forEach(t => t.classList.remove('is-active'));
+        contents.forEach(c => c.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        const pane = wrapper.querySelector(`#${target}`);
+        if (pane) pane.classList.add('is-active');
+      });
+    });
+  });
+});
+</script>
 
 </body>
 </html>
